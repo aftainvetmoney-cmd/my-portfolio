@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Chat Board</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <!-- Login overlay -->
+  <div id="login" class="login-overlay">
+    <div class="login-card">
+      <div class="login-logo">💬</div>
+      <h1>WhatsApp Chat Board</h1>
+      <p>Pick a name to start chatting</p>
+      <input id="nameInput" type="text" placeholder="Your name" maxlength="24" autofocus />
+      <button id="joinBtn">Join chat</button>
+    </div>
+  </div>
+
+  <!-- Chat app -->
+  <div id="app" class="app hidden">
+    <header class="chat-header">
+      <div class="avatar">#</div>
+      <div class="header-info">
+        <div class="header-title">Chat Board</div>
+        <div id="presence" class="header-sub">connecting…</div>
+      </div>
+    </header>
+
+    <main id="messages" class="messages"></main>
+
+    <div id="typing" class="typing-indicator"></div>
+
+    <form id="composer" class="composer">
+      <input id="msgInput" type="text" placeholder="Type a message" autocomplete="off" />
+      <button type="submit" class="send-btn" aria-label="Send">➤</button>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
